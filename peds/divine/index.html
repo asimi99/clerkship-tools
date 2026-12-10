@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Divine Peds Quiz</title>
+<link rel="stylesheet" href="../../site.css">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--fg:#14202b;--mut:#5b6876;--line:#dce3ea;--blue:#1d4f8f;--blue2:#e8eff8;--ok:#1f7a4d;--okbg:#e3f4ea;--bad:#b3261e;--badbg:#fbe6e4}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+.wrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr);gap:14px;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
+.vid{display:flex;flex-direction:column;gap:10px;min-width:0}
+.frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.frame>div,.frame iframe{position:absolute;inset:0;width:100%;height:100%}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar h1{font-size:16px;margin:0 auto 0 0;font-weight:700}
+.bar h1 small{display:block;font-size:12.5px;color:var(--mut);font-weight:500}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13.5px}
+.btn:hover{background:#f1f4f7}.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover{background:#163d70}
+.tl{position:relative;height:30px;background:#fff;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+.tl i{position:absolute;top:6px;width:4px;height:16px;border-radius:2px;background:#b9c4d0;transform:translateX(-2px)}
+.tl i.ok{background:var(--ok)}.tl i.bad{background:var(--bad)}.tl i.part{background:#d99a1e}
+.tl b{position:absolute;top:0;bottom:0;width:2px;background:var(--blue)}
+.qs{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.qh{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.qh .nm{font-weight:800;font-size:17px;color:var(--blue)}
+.qh .tm{color:var(--mut);font-size:13px}
+.qh .sc{margin-left:auto;font-weight:700;font-size:13.5px;background:var(--blue2);color:var(--blue);border-radius:20px;padding:4px 10px}
+.ic{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;padding:0}
+.body{flex:1;overflow:auto;padding:14px 16px 20px}
+.it{margin-bottom:18px}
+.it p{margin:0 0 10px;font-size:15.5px}
+.it .n{font-weight:700;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.op{display:flex;gap:10px;width:100%;text-align:left;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:0 0 7px;font-size:14.5px}
+.op:hover:not([disabled]){border-color:var(--blue);background:#f7faff}
+.op b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#eef2f6;font-size:12.5px}
+.op[disabled]{cursor:default}
+.op.ok{border-color:var(--ok);background:var(--okbg)}.op.ok b{background:var(--ok);color:#fff}
+.op.bad{border-color:var(--bad);background:var(--badbg)}.op.bad b{background:var(--bad);color:#fff}
+.op.dim{opacity:.55}
+.vd{font-weight:700;font-size:13.5px;margin:2px 0 0}.vd.ok{color:var(--ok)}.vd.bad{color:var(--bad)}
+.sl h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:20px 0 8px}
+.sl img{display:block;width:100%;border-radius:8px;border:1px solid var(--line);margin:0 0 10px;cursor:zoom-in}
+.wait{color:var(--mut);text-align:center;padding:40px 10px}
+.wait b{display:block;color:var(--fg);font-size:17px;margin-bottom:6px}
+.foot{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line);background:#fafbfc}
+.foot .btn{flex:1;min-width:120px}
+.list{position:fixed;inset:0;background:rgba(20,32,43,.35);display:none;z-index:80}
+.list.on{display:block}
+.list>div{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:80px;bottom:20px;width:min(380px,calc(100vw - 32px));background:#fff;border-radius:12px;overflow:auto;padding:8px;box-shadow:0 12px 32px rgba(20,32,43,.2)}
+.list a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;color:inherit;text-decoration:none;cursor:pointer}
+.list a:hover{background:#f1f4f7}.list a.cur{background:var(--blue2)}
+.list a span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;color:var(--mut)}
+.list a em{font-style:normal;font-size:12px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;background:#c9d2dc;flex:none}.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}.dot.part{background:#d99a1e}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:90;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-width:96vw;max-height:94vh;border-radius:8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.qs{min-height:70vh}}
+</style></head><body>
+<script src="../../nav.js" data-static></script>
+<div class="wrap">
+ <div class="vid">
+  <div class="frame"><div id="yt"></div></div>
+  <div class="tl" id="tl" title="Question markers. Click to jump."></div>
+  <div class="bar">
+   <h1>Divine Intervention Episode 21: Comprehensive Peds Shelf Review<small>Pauses at each question. Answer it and the video carries on.</small></h1>
+   <button class="btn" id="bauto" title="Turn auto-pause on or off">Auto-pause: on</button>
+   <button class="btn" id="blist">All questions</button>
+  </div>
+ </div>
+ <div class="qs">
+  <div class="qh"><button class="ic" id="bprev" title="Previous question">&#8249;</button><span class="nm" id="qnm">Q1</span><span class="tm" id="qtm"></span><button class="ic" id="bnext" title="Next question">&#8250;</button><span class="sc" id="sc">0 / 0</span></div>
+  <div class="body" id="body"></div>
+  <div class="foot">
+   <button class="btn" id="bjump" title="Play the video from where Divine reads this question">Play from this question</button>
+   <button class="btn" id="bsync" title="Divine is reading this question right now. Later questions shift to match.">Divine is on this one now</button>
+  </div>
+ </div>
+</div>
+<div class="list" id="list"><div id="listin"></div></div>
+<div class="lb" id="lb"><img id="lbi" alt=""></div>
+<script src="data.js"></script>
+<script>
+const D=window.DI,C=D.cards,LEAD=6,WIN=150;
+const $=id=>document.getElementById(id);
+let st={ans:{},sync:{},auto:true,pos:0};
+try{const s=JSON.parse(localStorage.getItem('di21')||'null');if(s)st=Object.assign(st,s)}catch(e){}
+function save(){try{localStorage.setItem('di21',JSON.stringify(st))}catch(e){}}
+function off(k){let o=0;for(let j=0;j<=k;j++)if(st.sync[j]!=null)o=st.sync[j];return o}
+function T(k){return Math.max(0,C[k].t+off(k))}
+function fmt(t){t=Math.max(0,t|0);const h=t/3600|0,m=(t%3600)/60|0,s=String(t%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s}
+function state(k){const a=st.ans[k]||{},n=C[k].it.length,got=Object.keys(a).length;if(!got)return '';if(got<n)return 'part';
+  const r=C[k].it.every((it,i)=>a[i]===it.a);return r?'ok':(C[k].it.some((it,i)=>a[i]===it.a)?'part':'bad')}
+function done(k){return Object.keys(st.ans[k]||{}).length===C[k].it.length}
+function score(){let r=0,n=0;C.forEach((c,k)=>c.it.forEach((it,i)=>{const a=(st.ans[k]||{})[i];if(a!=null){n++;if(a===it.a)r++}}));$('sc').textContent=r+' / '+n+' right'}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur=0,player=null,ready=false,shownByPause=-1,lastT=0;const skipped=new Set();
+function render(){
+  const c=C[cur],a=st.ans[cur]||{};
+  $('qnm').textContent=c.l;$('qtm').textContent='~'+fmt(T(cur));
+  let h='';
+  c.it.forEach((it,i)=>{
+    const pick=a[i];
+    h+='<div class="it">'+(c.it.length>1?'<div class="n">Part '+(i+1)+' of '+c.it.length+'</div>':'')+'<p>'+esc(it.s)+'</p>';
+    it.o.forEach((o,j)=>{let cl='';if(pick!=null){if(j===it.a)cl='ok';else if(j===pick)cl='bad';else cl='dim'}
+      h+='<button class="op '+cl+'" data-i="'+i+'" data-j="'+j+'"'+(pick!=null?' disabled':'')+'><b>'+'ABCDE'[j]+'</b><span>'+esc(o)+'</span></button>'});
+    if(pick!=null)h+='<div class="vd '+(pick===it.a?'ok">Right':'bad">Answer: '+'ABCDE'[it.a])+'</div>';
+    h+='</div>';
+  });
+  if(done(cur))h+='<div class="sl"><h3>His slides</h3>'+c.sl.map(p=>'<img loading="lazy" src="s/p-'+String(p).padStart(3,'0')+'.jpg" alt="Slide '+p+'">').join('')+'</div>';
+  $('body').innerHTML=h;
+  $('body').querySelectorAll('.op').forEach(b=>b.onclick=()=>answer(+b.dataset.i,+b.dataset.j));
+  $('body').querySelectorAll('.sl img').forEach(im=>im.onclick=()=>{$('lbi').src=im.src;$('lb').classList.add('on')});
+  marks();score();
+}
+function answer(i,j){
+  const a=st.ans[cur]=st.ans[cur]||{};if(a[i]!=null)return;a[i]=j;save();render();
+  if(done(cur)){$('body').scrollTop=0;if(ready&&shownByPause===cur){shownByPause=-1;player.playVideo()}}
+}
+function go(k,scroll){cur=Math.max(0,Math.min(C.length-1,k));render();if(scroll!==false)$('body').scrollTop=0}
+function marks(){
+  const tl=$('tl'),L=D.len;let h='';C.forEach((c,k)=>{h+='<i class="'+state(k)+'" style="left:'+(100*T(k)/L)+'%" title="'+c.l+'"></i>'});
+  h+='<b id="ph" style="left:'+(100*lastT/L)+'%"></b>';tl.innerHTML=h;
+}
+$('tl').onclick=e=>{const r=$('tl').getBoundingClientRect(),t=D.len*(e.clientX-r.left)/r.width;
+  let k=0,best=1e9;C.forEach((c,j)=>{const d=Math.abs(T(j)-t);if(d<best){best=d;k=j}});
+  if(best<D.len*0.012){go(k);seek(T(k)-3)}else seek(t)};
+function seek(t){if(ready){player.seekTo(Math.max(0,t),true);lastT=t;skipUntil=t}}
+let skipUntil=-1;
+$('bprev').onclick=()=>go(cur-1);$('bnext').onclick=()=>go(cur+1);
+$('bjump').onclick=()=>{seek(T(cur)-3);shownByPause=done(cur)?-1:cur;if(ready)player.playVideo()};
+$('bsync').onclick=()=>{if(!ready)return;const t=player.getCurrentTime();st.sync[cur]=Math.round(t-C[cur].t-2);save();render();
+  $('bsync').textContent='Timing fixed from '+C[cur].l;setTimeout(()=>$('bsync').textContent='Divine is on this one now',1800)};
+function autoLbl(){$('bauto').textContent='Auto-pause: '+(st.auto?'on':'off');$('bauto').classList.toggle('pri',st.auto)}
+$('bauto').onclick=()=>{st.auto=!st.auto;save();autoLbl()};autoLbl();
+function list(){let h='';C.forEach((c,k)=>{h+='<a data-k="'+k+'" class="'+(k===cur?'cur':'')+'"><i class="dot '+state(k)+'"></i><b>'+c.l+'</b><span>'+esc(c.it[0].s)+'</span><em>'+fmt(T(k))+'</em></a>'});
+  $('listin').innerHTML=h;$('listin').querySelectorAll('a').forEach(a=>a.onclick=()=>{const k=+a.dataset.k;$('list').classList.remove('on');go(k);seek(T(k)-3)})}
+$('blist').onclick=()=>{list();$('list').classList.add('on')};$('list').onclick=e=>{if(e.target.id==='list')$('list').classList.remove('on')};
+$('lb').onclick=()=>$('lb').classList.remove('on');
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key;
+  if(k==='Escape'){$('lb').classList.remove('on');$('list').classList.remove('on');return}
+  const m='abcde'.indexOf(k.toLowerCase()),n='12345'.indexOf(k),j=m>=0?m:n;
+  if(j>=0){const a=st.ans[cur]||{},i=C[cur].it.findIndex((_,x)=>a[x]==null);if(i>=0&&j<C[cur].it[i].o.length){answer(i,j);e.preventDefault()}return}
+  if(k===' '&&ready){e.preventDefault();player.getPlayerState()===1?player.pauseVideo():player.playVideo()}
+  if(k==='ArrowRight'&&e.shiftKey)go(cur+1);if(k==='ArrowLeft'&&e.shiftKey)go(cur-1)});
+function tick(){if(!ready)return;const t=player.getCurrentTime()||0,playing=player.getPlayerState()===1;
+  if(Math.abs(t-lastT)>0.5){lastT=t;const ph=$('ph');if(ph)ph.style.left=(100*t/D.len)+'%'}
+  if(Math.abs(t-st.pos)>5){st.pos=t;save()}
+  if(playing&&shownByPause>=0&&!done(shownByPause)){skipped.add(shownByPause);shownByPause=-1}
+  if(playing&&st.auto&&t>skipUntil+1){
+    for(let k=0;k<C.length;k++){const q=T(k)-LEAD;if(done(k)||skipped.has(k))continue;if(t>=q&&t<q+WIN){if(shownByPause!==k){player.pauseVideo();shownByPause=k;go(k)}break}}
+  }
+}
+render();
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:D.vid,playerVars:{rel:0,playsinline:1,start:Math.max(0,(st.pos|0)-3)},
+  events:{onReady:()=>{ready=true;setInterval(tick,250)}}})};
+const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
+(function(){let k=C.findIndex((c,j)=>!done(j)&&T(j)>=st.pos-60);go(k<0?0:k)})();
+</script>
+</body></html>
